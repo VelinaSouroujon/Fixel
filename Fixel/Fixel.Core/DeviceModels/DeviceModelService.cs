@@ -15,13 +15,16 @@ namespace Fixel.Core.DeviceModels
 
         public async Task<IEnumerable<DeviceModelOptionViewModel>> GetAllModelOptionsAsync()
         {
-            return await _context.DeviceModels.Select(dm => new DeviceModelOptionViewModel
+            return await _context.DeviceModels
+                .Select(dm => new DeviceModelOptionViewModel
                 {
                     Id = dm.Id,
                     DeviceType = dm.DeviceType.TypeName,
                     ManufacturerName = dm.Manufacturer.Name,
                     ModelName = dm.Name,
                 })
+                .OrderBy(m => m.ManufacturerName)
+                .ThenBy(m => m.ModelName)
                 .ToListAsync();
         }
     }

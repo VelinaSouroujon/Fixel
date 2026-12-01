@@ -14,5 +14,11 @@ namespace Fixel.Core.Devices
         Task<IEnumerable<DeviceOptionViewModel>> GetDeviceOptionsAsync();
 
         Task CreateAsync(DeviceFormModel model);
+
+        Task<DeviceFormModel?> GetDeviceInfoAsync(int id);
+
+        Task UpdateAsync(int id, DeviceFormModel model);
+
+        Task RepopulateFormAsync(DeviceFormModel model);
     }
 }

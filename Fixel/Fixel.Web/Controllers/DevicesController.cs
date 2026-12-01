@@ -1,4 +1,5 @@
-﻿using Fixel.Core.DeviceModels;
+﻿using Fixel.Core.Customers.Exceptions;
+using Fixel.Core.DeviceModels.Exceptions;
 using Fixel.Core.Devices;
 using Fixel.Core.Devices.Exceptions;
 using Fixel.ViewModels.Devices.Details;
@@ -6,19 +7,17 @@ using Fixel.ViewModels.Devices.Form;
 using Fixel.ViewModels.Devices.Index;
 using Microsoft.AspNetCore.Mvc;
 
+using static Fixel.ViewModels.Common.Constants.ValidationErrorMessages;
+
 namespace Fixel.Web.Controllers
 {
     public class DevicesController : Controller
     {
         private readonly IDeviceService _deviceService;
-        private readonly IDeviceModelService _deviceModelService;
 
-        public DevicesController(
-            IDeviceService deviceService,
-            IDeviceModelService deviceModelService)
+        public DevicesController(IDeviceService deviceService)
         {
             _deviceService = deviceService;
-            _deviceModelService = deviceModelService;
         }
 
         [HttpGet]
@@ -43,10 +42,14 @@ namespace Fixel.Web.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> Create()
+        public async Task<IActionResult> Create(int? customerId)
         {
-            DeviceFormModel model = new();
-            await AddDeviceModelsAsync(model);
+            DeviceFormModel model = new()
+            {
+                CustomerId = customerId
+            };
+
+            await _deviceService.RepopulateFormAsync(model);
 
             return View(model);
         }
@@ -56,28 +59,79 @@ namespace Fixel.Web.Controllers
         {
             if (!ModelState.IsValid)
             {
-                await AddDeviceModelsAsync(model);
+                await _deviceService.RepopulateFormAsync(model);
                 return View(model);
             }
 
-            try
-            {
-                await _deviceService.CreateAsync(model);
-            }
-            catch (DuplicateSerialNumberException)
-            {
-                ModelState.AddModelError(nameof(model.SerialNumber), "Serial number is already taken");
-                await AddDeviceModelsAsync(model);
+            await TrySaveDeviceAsync(model, async Task() => await _deviceService.CreateAsync(model));
 
+            if (!ModelState.IsValid)
+            {
+                await _deviceService.RepopulateFormAsync(model);
                 return View(model);
             }
 
             return RedirectToAction(nameof(Index));
         }
 
-        private async Task AddDeviceModelsAsync(DeviceFormModel model)
+        [HttpGet]
+        public async Task<IActionResult> Update(int id)
         {
-            model.DeviceModels = await _deviceModelService.GetAllModelOptionsAsync();
+            DeviceFormModel? model = await _deviceService.GetDeviceInfoAsync(id);
+
+            if (model is null)
+            {
+                return NotFound();
+            }
+
+            return View(model);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Update(int id, DeviceFormModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                await _deviceService.RepopulateFormAsync(model);
+                return View(model);
+            }
+
+            try
+            {
+                await TrySaveDeviceAsync(model, async Task () => await _deviceService.UpdateAsync(id, model));
+            }
+            catch (DeviceNotFoundException)
+            {
+                return NotFound();
+            }
+
+            if (!ModelState.IsValid)
+            {
+                await _deviceService.RepopulateFormAsync(model);
+                return View(model);
+            }
+
+            return RedirectToAction(nameof(Index));
+        }
+
+        private async Task TrySaveDeviceAsync(DeviceFormModel model, Func<Task> action)
+        {
+            try
+            {
+                await action();
+            }
+            catch (DuplicateSerialNumberException)
+            {
+                ModelState.AddModelError(nameof(model.SerialNumber), "Serial number is already taken");
+            }
+            catch (CustomerNotFoundException)
+            {
+                ModelState.AddModelError(nameof(model.CustomerId), InvalidDeviceOwnerMessage);
+            }
+            catch (DeviceModelNotFoundException)
+            {
+                ModelState.AddModelError(nameof(model.DeviceModelId), InvalidDeviceModelMessage);
+            }
         }
     }
 }

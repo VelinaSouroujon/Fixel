@@ -1,13 +1,20 @@
 ﻿using EntityFramework.Exceptions.Common;
+using Fixel.Core.Customers;
+using Fixel.Core.Customers.Exceptions;
+using Fixel.Core.DeviceModels;
+using Fixel.Core.DeviceModels.Exceptions;
 using Fixel.Core.Devices.Exceptions;
 using Fixel.Core.RepairTickets;
 using Fixel.Data;
 using Fixel.Data.Models;
+using Fixel.ViewModels.Customers.Search;
 using Fixel.ViewModels.Devices.Details;
 using Fixel.ViewModels.Devices.Form;
 using Fixel.ViewModels.Devices.Index;
 using Fixel.ViewModels.Devices.Search;
 using Microsoft.EntityFrameworkCore;
+
+using static Fixel.Common.Constants.ApplicationConstants;
 
 namespace Fixel.Core.Devices
 {
@@ -15,11 +22,18 @@ namespace Fixel.Core.Devices
     {
         private readonly AppDbContext _context;
         private readonly IRepairTicketService _repairTicketService;
+        private readonly IDeviceModelService _deviceModelService;
+        private readonly ICustomerService _customerService;
 
-        public DeviceService(AppDbContext context, IRepairTicketService repairTicketService)
+        public DeviceService(AppDbContext context,
+            IRepairTicketService repairTicketService,
+            IDeviceModelService deviceModelService,
+            ICustomerService customerService)
         {
             _context = context;
             _repairTicketService = repairTicketService;
+            _deviceModelService = deviceModelService;
+            _customerService = customerService;
         }
 
         public async Task<IEnumerable<DeviceIndexViewModel>> GetAllDevicesAsync()
@@ -115,7 +129,77 @@ namespace Fixel.Core.Devices
             };
 
             _context.Devices.Add(device);
+            await TrySaveDeviceAsync();
+        }
 
+        public async Task<DeviceFormModel?> GetDeviceInfoAsync(int id)
+        {
+            DeviceFormModel? model = await _context.Devices
+                .Where(d => d.Id == id)
+                .Select(d => new DeviceFormModel
+                {
+                    CustomerId = d.CustomerId,
+                    DeviceModelId = d.ModelId,
+                    SerialNumber = d.SerialNumber,
+                    DropdownLimitDeviceModels = DropdownSuggestionsDefaultLimit,
+                    SelectedCustomer = (d.Customer != null) ? new CustomerSearchResultViewModel
+                    {
+                        Id = d.Customer.Id,
+                        FirstName = d.Customer.FirstName,
+                        LastName = d.Customer.LastName,
+                        PhoneNumber = d.Customer.PhoneNumber,
+                    } : null,
+                })
+                .FirstOrDefaultAsync();
+
+            if (model is null)
+            {
+                return null;
+            }
+
+            await PopulateDeviceModelsAsync(model);
+
+            return model;
+        }
+
+        public async Task UpdateAsync(int id, DeviceFormModel model)
+        {
+            ArgumentNullException.ThrowIfNull(model);
+
+            Device? device = await _context.Devices
+                .FirstOrDefaultAsync(d => d.Id == id);
+
+            if (device is null)
+            {
+                throw new DeviceNotFoundException("Device not found");
+            }
+
+            device.CustomerId = model.CustomerId!.Value;
+            device.ModelId = model.DeviceModelId!.Value;
+            device.SerialNumber = model.SerialNumber;
+
+            await TrySaveDeviceAsync();
+        }
+
+        public async Task RepopulateFormAsync(DeviceFormModel model)
+        {
+            ArgumentNullException.ThrowIfNull(model);
+
+            await PopulateDeviceModelsAsync(model);
+
+            if (model.CustomerId is not null)
+            {
+                model.SelectedCustomer = await _customerService.GetByIdAsync(model.CustomerId.Value);
+
+                if (model.SelectedCustomer is null)
+                {
+                    model.CustomerId = null;
+                }
+            }
+        }
+
+        private async Task TrySaveDeviceAsync()
+        {
             try
             {
                 await _context.SaveChangesAsync();
@@ -128,6 +212,36 @@ namespace Fixel.Core.Devices
                 }
 
                 throw;
+            }
+            catch (ReferenceConstraintException ex)
+            {
+                if (ex.ConstraintProperties.Contains(nameof(Device.CustomerId)))
+                {
+                    throw new CustomerNotFoundException("Customer not found", ex);
+                }
+
+                if (ex.ConstraintProperties.Contains(nameof(Device.ModelId)))
+                {
+                    throw new DeviceModelNotFoundException("Device model not found", ex);
+                }
+
+                throw;
+            }
+        }
+
+        private async Task PopulateDeviceModelsAsync(DeviceFormModel model)
+        {
+            model.DeviceModels = await _deviceModelService.GetAllModelOptionsAsync();
+
+            if (model.DeviceModelId is not null)
+            {
+                model.SelectedModel = model.DeviceModels
+                    .FirstOrDefault(m => m.Id == model.DeviceModelId);
+
+                if (model.SelectedModel is null)
+                {
+                    model.DeviceModelId = null;
+                }
             }
         }
     }

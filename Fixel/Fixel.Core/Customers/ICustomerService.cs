@@ -9,6 +9,8 @@ namespace Fixel.Core.Customers
 {
     public interface ICustomerService
     {
+        Task<CustomerSearchResultViewModel?> GetByIdAsync(int id);
+
         Task<IEnumerable<CustomerIndexViewModel>> GetAllCustomersAsync();
 
         Task<IEnumerable<CustomerSearchResultViewModel>> SearchAsync(

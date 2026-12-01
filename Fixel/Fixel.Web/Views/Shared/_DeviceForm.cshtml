@@ -1,11 +1,5 @@
-@using Fixel.ViewModels.DeviceModels.Search
 @using Fixel.ViewModels.Devices.Form
 @model DeviceFormModel
-
-@{
-    DeviceModelOptionViewModel? selectedModel =
-        Model.DeviceModels.FirstOrDefault(m => m.Id == Model.DeviceModelId);
-}
 
 <div class="mb-3 position-relative">
     <label for="customer-search-input" class="form-label">Owner</label>
@@ -44,10 +38,10 @@
     <input type="hidden" asp-for="DeviceModelId" id="model-id-input" />
 
     <div id="model-selected-box"
-         class="form-control d-flex justify-content-between align-items-center gap-2 @(selectedModel is null ? "d-none" : null)">
+         class="form-control d-flex justify-content-between align-items-center gap-2 @(Model.SelectedModel is null ? "d-none" : null)">
         <div class="d-flex align-items-baseline gap-2 overflow-hidden">
-            <span class="text-truncate fw-medium" id="model-selected-primary">@selectedModel?.PrimaryText</span>
-            <span class="small text-body-secondary text-nowrap" id="model-selected-secondary">@selectedModel?.SecondaryText</span>
+            <span class="text-truncate fw-medium" id="model-selected-primary">@Model.SelectedModel?.PrimaryText</span>
+            <span class="small text-body-secondary text-nowrap" id="model-selected-secondary">@Model.SelectedModel?.SecondaryText</span>
         </div>
         <button type="button"
                 class="btn-close small flex-shrink-0"
@@ -58,7 +52,7 @@
 
     <input type="search"
            id="model-search-input"
-           class="form-control @(selectedModel is not null ? "d-none" : null)"
+           class="form-control @(Model.SelectedModel is not null ? "d-none" : null)"
            placeholder="Search by brand, model, or type..."
            autocomplete="off" />
 

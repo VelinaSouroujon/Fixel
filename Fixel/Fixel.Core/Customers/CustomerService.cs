@@ -21,6 +21,19 @@ namespace Fixel.Core.Customers
             _context = context;
         }
 
+        public async Task<CustomerSearchResultViewModel?> GetByIdAsync(int id)
+        {
+            return await _context.Customers
+                .Select(c => new CustomerSearchResultViewModel
+                {
+                    Id = c.Id,
+                    FirstName = c.FirstName,
+                    LastName = c.LastName,
+                    PhoneNumber = c.PhoneNumber,
+                })
+                .FirstOrDefaultAsync(c => c.Id == id);
+        }
+
         public async Task<IEnumerable<CustomerIndexViewModel>> GetAllCustomersAsync()
         {
             return await _context.Customers
