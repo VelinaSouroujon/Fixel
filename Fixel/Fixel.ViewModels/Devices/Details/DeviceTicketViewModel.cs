@@ -1,5 +1,5 @@
 ﻿using Fixel.Data.Models;
-using Fixel.ViewModels.Constants;
+using Fixel.ViewModels.Common.Constants;
 using System.ComponentModel.DataAnnotations;
 
 namespace Fixel.ViewModels.Devices.Details

@@ -1,4 +1,4 @@
-﻿namespace Fixel.ViewModels.Constants
+﻿namespace Fixel.ViewModels.Common.Constants
 {
     public static class DisplayFormats
     {

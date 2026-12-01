@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using Fixel.Data.Models;
-using Fixel.ViewModels.Constants;
+using Fixel.ViewModels.Common.Constants;
 
 namespace Fixel.ViewModels.Customers.Details
 {
