@@ -1,5 +1,6 @@
 ﻿using EntityFramework.Exceptions.Common;
 using Fixel.Core.Customers.Exceptions;
+using Fixel.Core.RepairTickets;
 using Fixel.Data;
 using Fixel.Data.Models;
 using Fixel.ViewModels.Customers.Details;
@@ -14,6 +15,9 @@ namespace Fixel.Core.Customers
 {
     public class CustomerService : ICustomerService
     {
+        private readonly IReadOnlyCollection<RepairStatus> _inactiveTicketStatuses
+            = RepairTicketUtilities.GetInactiveStatuses();
+
         private readonly AppDbContext _context;
 
         public CustomerService(AppDbContext context)
@@ -51,7 +55,7 @@ namespace Fixel.Core.Customers
 
                     ActiveTicketsCount = c.Devices
                         .SelectMany(d => d.RepairTickets)
-                        .Count(rt => rt.Status != RepairStatus.Collected)
+                        .Count(rt => !_inactiveTicketStatuses.Contains(rt.Status))
                 })
                 .ToListAsync();
         }
@@ -87,6 +91,7 @@ namespace Fixel.Core.Customers
 
         public async Task<CustomerDetailsViewModel?> GetDetailsAsync(int id)
         {
+
             return await _context.Customers
                 .AsNoTracking()
                 .Where(c => c.Id == id)
@@ -111,7 +116,7 @@ namespace Fixel.Core.Customers
 
                     RepairTickets = c.Devices
                         .SelectMany(d => d.RepairTickets)
-                        .OrderBy(rt => rt.Status == RepairStatus.Collected ? 1 : 0)
+                        .OrderBy(rt => !_inactiveTicketStatuses.Contains(rt.Status) ? 0 : 1)
                         .ThenByDescending(rt => rt.IntakeDate)
                         .Select(rt => new CustomerTicketViewModel
                         {
@@ -131,7 +136,7 @@ namespace Fixel.Core.Customers
         {
             ArgumentNullException.ThrowIfNull(model);
 
-            Customer newCustomer = new Customer
+            Customer newCustomer = new()
             {
                 FirstName = model.FirstName,
                 LastName = model.LastName,
@@ -142,15 +147,7 @@ namespace Fixel.Core.Customers
 
             _context.Add(newCustomer);
 
-            try
-            {
-                await _context.SaveChangesAsync();
-            }
-            catch (UniqueConstraintException ex)
-            {
-                ThrowIfDuplicateEmail(ex);
-                throw;
-            }
+            await TrySaveCustomerAsync();
         }
 
         public async Task<CustomerFormModel?> GetProfileInfoAsync(int id)
@@ -186,15 +183,7 @@ namespace Fixel.Core.Customers
             customer.Email = model.Email;
             customer.PreferredContactMethod = model.PreferredContactMethod;
 
-            try
-            {
-                await _context.SaveChangesAsync();
-            }
-            catch (UniqueConstraintException ex)
-            {
-                ThrowIfDuplicateEmail(ex);
-                throw;
-            }
+            await TrySaveCustomerAsync();
         }
 
         public async Task DeleteAsync(int id)
@@ -210,11 +199,20 @@ namespace Fixel.Core.Customers
             await _context.SaveChangesAsync();
         }
 
-        private static void ThrowIfDuplicateEmail(UniqueConstraintException ex)
+        private async Task TrySaveCustomerAsync()
         {
-            if (ex.ConstraintProperties.Contains(nameof(Customer.Email)))
+            try
             {
-                throw new DuplicateEmailException("Email already exists", ex);
+                await _context.SaveChangesAsync();
+            }
+            catch (UniqueConstraintException ex)
+            {
+                if (ex.ConstraintProperties.Contains(nameof(Customer.Email)))
+                {
+                    throw new DuplicateEmailException("Email already exists", ex);
+                }
+
+                throw;
             }
         }
     }

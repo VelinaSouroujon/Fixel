@@ -23,6 +23,7 @@ namespace Fixel.Web
                     .UseExceptionProcessor();
             });
 
+            builder.Services.AddSingleton(TimeProvider.System);
             builder.Services.AddScoped<ICustomerService, CustomerService>();
             builder.Services.AddScoped<IRepairTicketService, RepairTicketService>();
             builder.Services.AddScoped<IDeviceService, DeviceService>();

@@ -11,28 +11,24 @@ namespace Fixel.Core.RepairTickets
 {
     public class RepairTicketService : IRepairTicketService
     {
-        private static readonly IReadOnlyCollection<RepairStatus> InactiveStatuses =
-            new HashSet<RepairStatus>
-        {
-            RepairStatus.Collected,
-            RepairStatus.ReadyForCollection,
-            RepairStatus.Declined,
-            RepairStatus.Unrepairable,
-            RepairStatus.Cancelled
-        };
+        private readonly IReadOnlyCollection<RepairStatus> _inactiveTicketStatuses =
+            RepairTicketUtilities.GetInactiveStatuses();
 
         private readonly AppDbContext _context;
+        private readonly TimeProvider _timeProvider;
 
-        public RepairTicketService(AppDbContext context)
+        public RepairTicketService(AppDbContext context, TimeProvider timeProvider)
         {
             _context = context;
+            _timeProvider = timeProvider;
         }
 
         public async Task<IEnumerable<TicketIndexViewModel>> GetAllTicketsAsync()
         {
             List<TicketIndexViewModel> allTickets = await _context.RepairTickets
                 .AsNoTracking()
-                .OrderByDescending(rt => rt.IntakeDate)
+                .OrderBy(rt => !_inactiveTicketStatuses.Contains(rt.Status) ? 0 : 1)
+                .ThenByDescending(rt => rt.IntakeDate)
                 .Select(rt => new TicketIndexViewModel
                 {
                     Id = rt.Id,
@@ -47,8 +43,11 @@ namespace Fixel.Core.RepairTickets
                 })
                 .ToListAsync();
 
-            allTickets.ForEach(t =>
-                t.IsOverdue = IsTicketOverdue(t.ExpectedCompletionDate, t.Status));
+            foreach (TicketIndexViewModel ticket in allTickets)
+            {
+                ticket.IsOverdue = RepairTicketUtilities
+                    .IsTicketOverdue(_timeProvider, ticket.ExpectedCompletionDate, ticket.Status);
+            }
 
             return allTickets;
         }
@@ -81,7 +80,8 @@ namespace Fixel.Core.RepairTickets
 
             if (ticketDetails is not null)
             {
-                ticketDetails.IsOverdue = IsTicketOverdue(ticketDetails.ExpectedCompletionDate, ticketDetails.Status);
+                ticketDetails.IsOverdue = RepairTicketUtilities
+                    .IsTicketOverdue(_timeProvider, ticketDetails.ExpectedCompletionDate, ticketDetails.Status);
             }
 
             return ticketDetails;
@@ -91,13 +91,15 @@ namespace Fixel.Core.RepairTickets
         {
             ArgumentNullException.ThrowIfNull(model);
 
-            RepairTicket repairTicket = new RepairTicket
+            DateTime currTime = _timeProvider.GetUtcNow().UtcDateTime;
+
+            RepairTicket repairTicket = new()
             {
                 ReferenceNumber = model.ReferenceNumber,
                 DeviceId = model.DeviceId,
                 ConditionDescription = model.ConditionDescription,
                 ExpectedCompletionDate = model.ExpectedCompletionDate,
-                IntakeDate = DateTime.UtcNow,
+                IntakeDate = currTime,
                 Priority = model.Priority,
                 ReportedProblem = model.ReportedProblem,
                 Status = RepairStatus.Received,
@@ -118,18 +120,6 @@ namespace Fixel.Core.RepairTickets
 
                 throw;
             }
-        }
-
-        public IReadOnlyCollection<RepairStatus> GetInactiveStatuses()
-        {
-            return InactiveStatuses;
-        }
-
-        public bool IsTicketOverdue(DateOnly? expectedCompletionDate, RepairStatus status)
-        {
-            return expectedCompletionDate is not null
-                   && (!InactiveStatuses.Contains(status))
-                   && DateOnly.FromDateTime(DateTime.UtcNow) > expectedCompletionDate;
         }
     }
 }

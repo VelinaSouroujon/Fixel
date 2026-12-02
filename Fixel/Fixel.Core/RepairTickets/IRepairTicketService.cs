@@ -12,9 +12,5 @@ namespace Fixel.Core.RepairTickets
         Task<TicketDetailsViewModel?> DetailsAsync(int id);
 
         Task CreateAsync(TicketFormModel model);
-
-        IReadOnlyCollection<RepairStatus> GetInactiveStatuses();
-
-        bool IsTicketOverdue(DateOnly? expectedCompletionDate, RepairStatus status);
     }
 }

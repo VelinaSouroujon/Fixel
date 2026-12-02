@@ -20,26 +20,27 @@ namespace Fixel.Core.Devices
 {
     public class DeviceService : IDeviceService
     {
+        private readonly IReadOnlyCollection<RepairStatus> _inactiveTicketStatuses
+            = RepairTicketUtilities.GetInactiveStatuses();
+
         private readonly AppDbContext _context;
-        private readonly IRepairTicketService _repairTicketService;
         private readonly IDeviceModelService _deviceModelService;
         private readonly ICustomerService _customerService;
+        private readonly TimeProvider _timeProvider;
 
         public DeviceService(AppDbContext context,
-            IRepairTicketService repairTicketService,
             IDeviceModelService deviceModelService,
-            ICustomerService customerService)
+            ICustomerService customerService,
+            TimeProvider timeProvider)
         {
             _context = context;
-            _repairTicketService = repairTicketService;
             _deviceModelService = deviceModelService;
             _customerService = customerService;
+            _timeProvider = timeProvider;
         }
 
         public async Task<IEnumerable<DeviceIndexViewModel>> GetAllDevicesAsync()
         {
-            IReadOnlyCollection<RepairStatus> inactiveStatuses = _repairTicketService.GetInactiveStatuses();
-
             return await _context.Devices
                 .Select(d => new DeviceIndexViewModel
                 {
@@ -52,7 +53,8 @@ namespace Fixel.Core.Devices
                     CustomerFirstName = d.Customer!.FirstName,
                     CustomerLastName = d.Customer.LastName,
                     ManufacturerName = d.Model.Manufacturer.Name,
-                    ActiveTicketsCount = d.RepairTickets.Count(rt => !inactiveStatuses.Contains(rt.Status)),
+                    ActiveTicketsCount = d.RepairTickets
+                        .Count(rt => !_inactiveTicketStatuses.Contains(rt.Status)),
                 })
                 .OrderBy(d => d.ManufacturerName)
                 .ThenBy(d => d.ModelName)
@@ -70,6 +72,8 @@ namespace Fixel.Core.Devices
                     SerialNumber = d.SerialNumber,
                     ManufacturerName = d.Model.Manufacturer.Name,
                     RepairTickets = d.RepairTickets
+                        .OrderBy(rt => !_inactiveTicketStatuses.Contains(rt.Status) ? 0 : 1)
+                        .ThenByDescending(rt => rt.IntakeDate)
                         .Select(rt => new DeviceTicketViewModel
                         {
                             Id = rt.Id,
@@ -96,8 +100,8 @@ namespace Fixel.Core.Devices
 
             foreach (DeviceTicketViewModel ticket in deviceDetails.RepairTickets)
             {
-                ticket.IsOverdue = _repairTicketService
-                    .IsTicketOverdue(ticket.ExpectedCompletionDate, ticket.Status);
+                ticket.IsOverdue = RepairTicketUtilities
+                    .IsTicketOverdue(_timeProvider, ticket.ExpectedCompletionDate, ticket.Status);
             }
 
             return deviceDetails;
