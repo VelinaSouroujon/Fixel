@@ -5,6 +5,7 @@ using Fixel.Core.Devices.Exceptions;
 using Fixel.ViewModels.Devices.Details;
 using Fixel.ViewModels.Devices.Form;
 using Fixel.ViewModels.Devices.Index;
+using Fixel.ViewModels.Devices.Search;
 using Microsoft.AspNetCore.Mvc;
 
 using static Fixel.ViewModels.Common.Constants.ValidationErrorMessages;
@@ -26,6 +27,15 @@ namespace Fixel.Web.Controllers
             IEnumerable<DeviceIndexViewModel> devices = await _deviceService.GetAllDevicesAsync();
 
             return View(devices);
+        }
+
+        [HttpGet]
+        public async Task<JsonResult> Search(string? searchQuery)
+        {
+            IEnumerable<DeviceOptionViewModel> matchingDevices =
+                await _deviceService.SearchAsync(searchQuery);
+
+            return Json(matchingDevices);
         }
 
         [HttpGet]

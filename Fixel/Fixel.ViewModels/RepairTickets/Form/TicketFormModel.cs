@@ -13,7 +13,7 @@ namespace Fixel.ViewModels.RepairTickets.Form
         public string ReferenceNumber { get; set; } = null!;
 
         [Required]
-        public int DeviceId { get; set; }
+        public int? DeviceId { get; set; }
 
         [Required]
         [MinLength(ConditionDescriptionMinLength)]
@@ -30,7 +30,7 @@ namespace Fixel.ViewModels.RepairTickets.Form
 
         public DateOnly? ExpectedCompletionDate { get; set; }
 
-        public IEnumerable<DeviceOptionViewModel> Devices { get; set; } = new List<DeviceOptionViewModel>();
+        public DeviceOptionViewModel? SelectedDevice { get; set; }
 
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {

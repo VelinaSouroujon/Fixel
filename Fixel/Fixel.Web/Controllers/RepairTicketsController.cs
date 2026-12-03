@@ -13,7 +13,8 @@ namespace Fixel.Web.Controllers
         private readonly IRepairTicketService _repairTicketService;
         private readonly IDeviceService _deviceService;
 
-        public RepairTicketsController(IRepairTicketService repairTicketService,
+        public RepairTicketsController(
+            IRepairTicketService repairTicketService,
             IDeviceService deviceService)
         {
             _repairTicketService = repairTicketService;
@@ -42,15 +43,9 @@ namespace Fixel.Web.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> Create()
+        public IActionResult Create()
         {
-            TicketFormModel model = new TicketFormModel
-            {
-                Devices = await _deviceService.GetDeviceOptionsAsync()
-            };
-
-
-            return View(model);
+            return View(new TicketFormModel());
         }
 
         [HttpPost]
@@ -58,7 +53,7 @@ namespace Fixel.Web.Controllers
         {
             if (!ModelState.IsValid)
             {
-                model.Devices = await _deviceService.GetDeviceOptionsAsync();
+                await PopulateSelectedDeviceAsync(model);
 
                 return View(model);
             }
@@ -69,13 +64,21 @@ namespace Fixel.Web.Controllers
             }
             catch (DuplicateReferenceNumberException)
             {
+                await PopulateSelectedDeviceAsync(model);
                 ModelState.AddModelError(nameof(model.ReferenceNumber), "Reference number is already taken");
-                model.Devices = await _deviceService.GetDeviceOptionsAsync();
 
                 return View(model);
             }
 
             return RedirectToAction(nameof(Index));
+        }
+
+        private async Task PopulateSelectedDeviceAsync(TicketFormModel model)
+        {
+            if (model.DeviceId is not null)
+            {
+                model.SelectedDevice = await _deviceService.GetDeviceOptionByIdAsync(model.DeviceId.Value);
+            }
         }
     }
 }

@@ -42,6 +42,7 @@ namespace Fixel.Core.Devices
         public async Task<IEnumerable<DeviceIndexViewModel>> GetAllDevicesAsync()
         {
             return await _context.Devices
+                .AsNoTracking()
                 .Select(d => new DeviceIndexViewModel
                 {
                     Id = d.Id,
@@ -61,9 +62,65 @@ namespace Fixel.Core.Devices
                 .ToListAsync();
         }
 
+        public async Task<IEnumerable<DeviceOptionViewModel>> SearchAsync(
+            string? searchQuery,
+            int count = DropdownSuggestionsDefaultLimit)
+        {
+            if (string.IsNullOrWhiteSpace(searchQuery))
+            {
+                return Enumerable.Empty<DeviceOptionViewModel>();
+            }
+
+            string[] tokens = searchQuery
+                .Trim()
+                .Split(' ', StringSplitOptions.RemoveEmptyEntries);
+
+            return await _context.Devices
+                .AsNoTracking()
+                .Select(d => new DeviceOptionViewModel
+                {
+                    Id = d.Id,
+                    ModelName = d.Model.Name,
+                    ManufacturerName = d.Model.Manufacturer.Name,
+                    SerialNumber = d.SerialNumber,
+                    CustomerFirstName = d.Customer!.FirstName,
+                    CustomerLastName = d.Customer.LastName,
+                })
+                .Where(d => tokens.All(t =>
+                    d.ModelName.Contains(t)
+                    || d.ManufacturerName.Contains(t)
+                    || d.SerialNumber!.Contains(t)
+                    || d.CustomerFirstName!.Contains(t)
+                    || d.CustomerLastName!.Contains(t)))
+                .OrderBy(d => (d.CustomerFirstName != null) ? 0 : 1)
+                .ThenBy(d => d.ManufacturerName)
+                .ThenBy(d => d.ModelName)
+                .ThenBy(d => d.CustomerFirstName)
+                .ThenBy(d => d.CustomerLastName)
+                .Take(count)
+                .ToListAsync();
+        }
+
+        public async Task<DeviceOptionViewModel?> GetDeviceOptionByIdAsync(int id)
+        {
+            return await _context.Devices
+                .AsNoTracking()
+                .Select(d => new DeviceOptionViewModel
+                {
+                    Id = d.Id,
+                    ModelName = d.Model.Name,
+                    ManufacturerName = d.Model.Manufacturer.Name,
+                    SerialNumber = d.SerialNumber,
+                    CustomerFirstName = d.Customer!.FirstName,
+                    CustomerLastName = d.Customer.LastName,
+                })
+                .FirstOrDefaultAsync(d => d.Id == id);
+        }
+
         public async Task<DeviceDetailsViewModel?> DetailsAsync(int id)
         {
             DeviceDetailsViewModel? deviceDetails = await _context.Devices
+                .AsNoTracking()
                 .Select(d => new DeviceDetailsViewModel
                 {
                     Id = d.Id,
@@ -106,20 +163,6 @@ namespace Fixel.Core.Devices
 
             return deviceDetails;
         }
-        public async Task<IEnumerable<DeviceOptionViewModel>> GetDeviceOptionsAsync()
-        {
-            return await _context.Devices
-                .Select(d => new DeviceOptionViewModel
-                {
-                    Id = d.Id,
-                    ManufacturerName = d.Model.Manufacturer.Name,
-                    ModelName = d.Model.Name,
-                    SerialNumber = d.SerialNumber,
-                    CustomerFirstName = d.Customer!.FirstName,
-                    CustomerLastName = d.Customer.LastName,
-                })
-                .ToListAsync();
-        }
 
         public async Task CreateAsync(DeviceFormModel model)
         {
@@ -139,6 +182,7 @@ namespace Fixel.Core.Devices
         public async Task<DeviceFormModel?> GetDeviceInfoAsync(int id)
         {
             DeviceFormModel? model = await _context.Devices
+                .AsNoTracking()
                 .Where(d => d.Id == id)
                 .Select(d => new DeviceFormModel
                 {

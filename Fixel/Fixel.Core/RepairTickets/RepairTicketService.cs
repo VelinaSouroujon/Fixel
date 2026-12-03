@@ -96,7 +96,7 @@ namespace Fixel.Core.RepairTickets
             RepairTicket repairTicket = new()
             {
                 ReferenceNumber = model.ReferenceNumber,
-                DeviceId = model.DeviceId,
+                DeviceId = model.DeviceId!.Value,
                 ConditionDescription = model.ConditionDescription,
                 ExpectedCompletionDate = model.ExpectedCompletionDate,
                 IntakeDate = currTime,
