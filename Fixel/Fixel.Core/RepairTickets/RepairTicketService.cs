@@ -1,4 +1,5 @@
 ﻿using EntityFramework.Exceptions.Common;
+using Fixel.Core.Devices.Exceptions;
 using Fixel.Core.RepairTickets.Exceptions;
 using Fixel.Data;
 using Fixel.Data.Models;
@@ -116,6 +117,15 @@ namespace Fixel.Core.RepairTickets
                 if (ex.ConstraintProperties.Contains(nameof(RepairTicket.ReferenceNumber)))
                 {
                     throw new DuplicateReferenceNumberException("Reference number already exists", ex);
+                }
+
+                throw;
+            }
+            catch (ReferenceConstraintException ex)
+            {
+                if (ex.ConstraintProperties.Contains(nameof(RepairTicket.DeviceId)))
+                {
+                    throw new DeviceNotFoundException("Device not found", ex);
                 }
 
                 throw;

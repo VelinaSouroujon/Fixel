@@ -1,4 +1,5 @@
 ﻿using Fixel.Core.Devices;
+using Fixel.Core.Devices.Exceptions;
 using Fixel.Core.RepairTickets;
 using Fixel.Core.RepairTickets.Exceptions;
 using Fixel.ViewModels.RepairTickets.Details;
@@ -64,8 +65,16 @@ namespace Fixel.Web.Controllers
             }
             catch (DuplicateReferenceNumberException)
             {
-                await PopulateSelectedDeviceAsync(model);
                 ModelState.AddModelError(nameof(model.ReferenceNumber), "Reference number is already taken");
+            }
+            catch (DeviceNotFoundException)
+            {
+                ModelState.AddModelError(nameof(model.DeviceId), "Select a valid device");
+            }
+
+            if (!ModelState.IsValid)
+            {
+                await PopulateSelectedDeviceAsync(model);
 
                 return View(model);
             }
