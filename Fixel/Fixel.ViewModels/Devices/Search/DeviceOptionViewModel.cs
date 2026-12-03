@@ -23,9 +23,5 @@ namespace Fixel.ViewModels.Devices.Search
         public string SecondaryText => CustomerFirstName is not null
             ? $"{CustomerFirstName} {CustomerLastName}"
             : "No owner";
-
-        public string DisplayText => CustomerFirstName is not null
-            ? $"{ManufacturerName} {ModelName} ({CustomerFirstName} {CustomerLastName})"
-            : $"{ManufacturerName} {ModelName}";
     }
 }

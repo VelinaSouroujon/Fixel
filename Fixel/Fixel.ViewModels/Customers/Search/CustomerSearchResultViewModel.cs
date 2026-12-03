@@ -15,7 +15,5 @@ namespace Fixel.ViewModels.Customers.Search
         public string PrimaryText => $"{FirstName} {LastName}";
 
         public string SecondaryText => PhoneNumber;
-
-        public string DisplayText => $"{FirstName} {LastName} ({PhoneNumber})";
     }
 }

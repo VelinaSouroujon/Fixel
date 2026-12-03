@@ -7,7 +7,5 @@
         string PrimaryText { get; }
 
         string? SecondaryText { get; }
-
-        string DisplayText { get; }
     }
 }

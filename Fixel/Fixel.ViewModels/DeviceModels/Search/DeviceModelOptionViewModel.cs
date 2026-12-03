@@ -15,7 +15,5 @@ namespace Fixel.ViewModels.DeviceModels.Search
         public string PrimaryText => $"{ManufacturerName} {ModelName}";
 
         public string SecondaryText => DeviceType;
-
-        public string DisplayText => $"{ManufacturerName} {ModelName} ({DeviceType})";
     }
 }
