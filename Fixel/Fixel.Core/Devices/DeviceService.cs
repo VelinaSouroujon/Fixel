@@ -20,8 +20,8 @@ namespace Fixel.Core.Devices
 {
     public class DeviceService : IDeviceService
     {
-        private readonly IReadOnlyCollection<RepairStatus> _inactiveTicketStatuses
-            = RepairTicketRules.GetInactiveStatuses();
+        private readonly IReadOnlyCollection<RepairStatus> _closedTicketStatuses
+            = RepairTicketRules.GetClosedStatuses();
 
         private readonly AppDbContext _context;
         private readonly IDeviceModelService _deviceModelService;
@@ -54,7 +54,7 @@ namespace Fixel.Core.Devices
                     CustomerLastName = d.Customer.LastName,
                     ManufacturerName = d.Model.Manufacturer.Name,
                     ActiveTicketsCount = d.RepairTickets
-                        .Count(rt => !_inactiveTicketStatuses.Contains(rt.Status)),
+                        .Count(rt => !_closedTicketStatuses.Contains(rt.Status)),
                 })
                 .OrderBy(d => d.ManufacturerName)
                 .ThenBy(d => d.ModelName)
@@ -72,7 +72,7 @@ namespace Fixel.Core.Devices
                     SerialNumber = d.SerialNumber,
                     ManufacturerName = d.Model.Manufacturer.Name,
                     RepairTickets = d.RepairTickets
-                        .OrderBy(rt => !_inactiveTicketStatuses.Contains(rt.Status) ? 0 : 1)
+                        .OrderBy(rt => !_closedTicketStatuses.Contains(rt.Status) ? 0 : 1)
                         .ThenByDescending(rt => rt.IntakeDate)
                         .Select(rt => new DeviceTicketViewModel
                         {

@@ -6,23 +6,23 @@ namespace Fixel.Core.RepairTickets
 {
     public static class RepairTicketRules
     {
-        private static readonly HashSet<RepairStatus> InactiveStatuses = new();
+        private static readonly HashSet<RepairStatus> ClosedStatuses = new();
         static RepairTicketRules()
         {
             foreach (RepairStatus status in Enum.GetValues<RepairStatus>())
             {
-                bool isActive = status.IsActive();
+                bool isOpen = status.IsOpen();
 
-                if (!isActive)
+                if (!isOpen)
                 {
-                    InactiveStatuses.Add(status);
+                    ClosedStatuses.Add(status);
                 }
             }
         }
 
-        public static IReadOnlyCollection<RepairStatus> GetInactiveStatuses()
+        public static IReadOnlyCollection<RepairStatus> GetClosedStatuses()
         {
-            return InactiveStatuses;
+            return ClosedStatuses;
         }
 
         public static bool IsTicketOverdue(TimeProvider timeProvider, DateOnly? expectedCompletionDate, RepairStatus status)
@@ -39,7 +39,7 @@ namespace Fixel.Core.RepairTickets
 
             return expectedCompletionDate is not null
                    && (status != RepairStatus.ReadyForCollection)
-                   && status.IsActive()
+                   && status.IsOpen()
                    && currDate > expectedCompletionDate;
         }
     }

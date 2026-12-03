@@ -11,8 +11,8 @@ namespace Fixel.Core.RepairTickets
 {
     public class RepairTicketService : IRepairTicketService
     {
-        private readonly IReadOnlyCollection<RepairStatus> _inactiveTicketStatuses =
-            RepairTicketRules.GetInactiveStatuses();
+        private readonly IReadOnlyCollection<RepairStatus> _closedTicketStatuses =
+            RepairTicketRules.GetClosedStatuses();
 
         private readonly AppDbContext _context;
         private readonly TimeProvider _timeProvider;
@@ -27,7 +27,7 @@ namespace Fixel.Core.RepairTickets
         {
             List<TicketIndexViewModel> allTickets = await _context.RepairTickets
                 .AsNoTracking()
-                .OrderBy(rt => !_inactiveTicketStatuses.Contains(rt.Status) ? 0 : 1)
+                .OrderBy(rt => !_closedTicketStatuses.Contains(rt.Status) ? 0 : 1)
                 .ThenByDescending(rt => rt.IntakeDate)
                 .Select(rt => new TicketIndexViewModel
                 {

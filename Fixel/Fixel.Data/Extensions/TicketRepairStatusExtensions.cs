@@ -5,7 +5,7 @@ namespace Fixel.Data.Extensions
 {
     public static class TicketRepairStatusExtensions
     {
-        private static readonly Dictionary<RepairStatus, bool> StatusIsActive = new()
+        private static readonly Dictionary<RepairStatus, bool> StatusIsOpen = new()
         {
             [RepairStatus.Received] = true,
             [RepairStatus.Diagnosing] = true,
@@ -20,7 +20,7 @@ namespace Fixel.Data.Extensions
             [RepairStatus.Unrepairable] = false,
             [RepairStatus.Cancelled] = false,
         };
-        public static bool IsActive(this RepairStatus repairStatus)
+        public static bool IsOpen(this RepairStatus repairStatus)
         {
             if (!Enum.IsDefined(repairStatus))
             {
@@ -28,7 +28,7 @@ namespace Fixel.Data.Extensions
                     nameof(repairStatus), (int)repairStatus, typeof(RepairStatus));
             }
 
-            return StatusIsActive[repairStatus];
+            return StatusIsOpen[repairStatus];
         }
     }
 }

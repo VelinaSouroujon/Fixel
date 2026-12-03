@@ -15,8 +15,8 @@ namespace Fixel.Core.Customers
 {
     public class CustomerService : ICustomerService
     {
-        private readonly IReadOnlyCollection<RepairStatus> _inactiveTicketStatuses
-            = RepairTicketRules.GetInactiveStatuses();
+        private readonly IReadOnlyCollection<RepairStatus> _closedTicketStatuses
+            = RepairTicketRules.GetClosedStatuses();
 
         private readonly AppDbContext _context;
 
@@ -55,7 +55,7 @@ namespace Fixel.Core.Customers
 
                     ActiveTicketsCount = c.Devices
                         .SelectMany(d => d.RepairTickets)
-                        .Count(rt => !_inactiveTicketStatuses.Contains(rt.Status))
+                        .Count(rt => !_closedTicketStatuses.Contains(rt.Status))
                 })
                 .ToListAsync();
         }
@@ -116,7 +116,7 @@ namespace Fixel.Core.Customers
 
                     RepairTickets = c.Devices
                         .SelectMany(d => d.RepairTickets)
-                        .OrderBy(rt => !_inactiveTicketStatuses.Contains(rt.Status) ? 0 : 1)
+                        .OrderBy(rt => !_closedTicketStatuses.Contains(rt.Status) ? 0 : 1)
                         .ThenByDescending(rt => rt.IntakeDate)
                         .Select(rt => new CustomerTicketViewModel
                         {
