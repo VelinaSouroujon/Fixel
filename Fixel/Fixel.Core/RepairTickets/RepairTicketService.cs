@@ -12,7 +12,7 @@ namespace Fixel.Core.RepairTickets
     public class RepairTicketService : IRepairTicketService
     {
         private readonly IReadOnlyCollection<RepairStatus> _inactiveTicketStatuses =
-            RepairTicketUtilities.GetInactiveStatuses();
+            RepairTicketRules.GetInactiveStatuses();
 
         private readonly AppDbContext _context;
         private readonly TimeProvider _timeProvider;
@@ -45,7 +45,7 @@ namespace Fixel.Core.RepairTickets
 
             foreach (TicketIndexViewModel ticket in allTickets)
             {
-                ticket.IsOverdue = RepairTicketUtilities
+                ticket.IsOverdue = RepairTicketRules
                     .IsTicketOverdue(_timeProvider, ticket.ExpectedCompletionDate, ticket.Status);
             }
 
@@ -80,7 +80,7 @@ namespace Fixel.Core.RepairTickets
 
             if (ticketDetails is not null)
             {
-                ticketDetails.IsOverdue = RepairTicketUtilities
+                ticketDetails.IsOverdue = RepairTicketRules
                     .IsTicketOverdue(_timeProvider, ticketDetails.ExpectedCompletionDate, ticketDetails.Status);
             }
 

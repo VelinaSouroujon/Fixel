@@ -16,7 +16,7 @@ namespace Fixel.Core.Customers
     public class CustomerService : ICustomerService
     {
         private readonly IReadOnlyCollection<RepairStatus> _inactiveTicketStatuses
-            = RepairTicketUtilities.GetInactiveStatuses();
+            = RepairTicketRules.GetInactiveStatuses();
 
         private readonly AppDbContext _context;
 

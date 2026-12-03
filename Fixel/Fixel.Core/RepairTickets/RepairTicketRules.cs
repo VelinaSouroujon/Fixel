@@ -4,10 +4,10 @@ using System.ComponentModel;
 
 namespace Fixel.Core.RepairTickets
 {
-    public static class RepairTicketUtilities
+    public static class RepairTicketRules
     {
         private static readonly HashSet<RepairStatus> InactiveStatuses = new();
-        static RepairTicketUtilities()
+        static RepairTicketRules()
         {
             foreach (RepairStatus status in Enum.GetValues<RepairStatus>())
             {

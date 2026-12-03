@@ -21,7 +21,7 @@ namespace Fixel.Core.Devices
     public class DeviceService : IDeviceService
     {
         private readonly IReadOnlyCollection<RepairStatus> _inactiveTicketStatuses
-            = RepairTicketUtilities.GetInactiveStatuses();
+            = RepairTicketRules.GetInactiveStatuses();
 
         private readonly AppDbContext _context;
         private readonly IDeviceModelService _deviceModelService;
@@ -100,7 +100,7 @@ namespace Fixel.Core.Devices
 
             foreach (DeviceTicketViewModel ticket in deviceDetails.RepairTickets)
             {
-                ticket.IsOverdue = RepairTicketUtilities
+                ticket.IsOverdue = RepairTicketRules
                     .IsTicketOverdue(_timeProvider, ticket.ExpectedCompletionDate, ticket.Status);
             }
 
