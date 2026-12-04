@@ -15,5 +15,9 @@ namespace Fixel.Data.Models
         public string TypeName { get; set; } = null!;
 
         public ICollection<DeviceModel> DeviceModels { get; set; } = new List<DeviceModel>();
+
+        public ICollection<TechnicianSpecialty> Technicians { get; set; } = new List<TechnicianSpecialty>();
+
+        public ICollection<SparePartDeviceType> SpareParts { get; set; } = new List<SparePartDeviceType>();
     }
 }

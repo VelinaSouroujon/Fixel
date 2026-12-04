@@ -23,6 +23,14 @@ namespace Fixel.Data
 
         public DbSet<Manufacturer> Manufacturers { get; set; }
 
+        public DbSet<Technician> Technicians { get; set; }
+
+        public DbSet<TechnicianSpecialty> TechnicianSpecialties { get; set; }
+
+        public DbSet<SparePart> SpareParts { get; set; }
+
+        public DbSet<SparePartDeviceType> SparePartDeviceTypes { get; set; }
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
