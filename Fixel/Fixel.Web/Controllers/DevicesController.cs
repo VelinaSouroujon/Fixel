@@ -124,6 +124,26 @@ namespace Fixel.Web.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        [HttpPost]
+        public async Task<IActionResult> Delete(int id)
+        {
+            try
+            {
+                await _deviceService.DeleteAsync(id);
+            }
+            catch (DeviceNotFoundException)
+            {
+                return NotFound();
+            }
+            catch (CannotDeleteDeviceException)
+            {
+                // TODO: error view
+                return Json("Device with a repair ticket cannot be deleted");
+            }
+
+            return RedirectToAction(nameof(Index));
+        }
+
         private async Task TrySaveDeviceAsync(DeviceFormModel model, Func<Task> action)
         {
             try

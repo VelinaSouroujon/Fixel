@@ -246,6 +246,32 @@ namespace Fixel.Core.Devices
             }
         }
 
+        public async Task DeleteAsync(int id)
+        {
+            Device? device = await _context.Devices.FindAsync(id);
+
+            if (device is null)
+            {
+                throw new DeviceNotFoundException("Device not found");
+            }
+
+            _context.Devices.Remove(device);
+
+            try
+            {
+                await _context.SaveChangesAsync();
+            }
+            catch (ReferenceConstraintException ex)
+            {
+                if (ex.ConstraintProperties.Contains(nameof(RepairTicket.DeviceId)))
+                {
+                    throw new CannotDeleteDeviceException("Cannot delete device that has a repair ticket", ex);
+                }
+
+                throw;
+            }
+        }
+
         private async Task TrySaveDeviceAsync()
         {
             try

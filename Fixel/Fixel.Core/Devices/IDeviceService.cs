@@ -26,5 +26,7 @@ namespace Fixel.Core.Devices
         Task UpdateAsync(int id, DeviceFormModel model);
 
         Task RepopulateFormAsync(DeviceFormModel model);
+
+        Task DeleteAsync(int id);
     }
 }
