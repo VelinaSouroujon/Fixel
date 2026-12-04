@@ -1,6 +1,6 @@
 ﻿namespace Fixel.Common.Constants.Validation
 {
-    public static class CustomerConstants
+    public static class CommonConstants
     {
         public const int FirstNameMaxLength = 50;
         public const int FirstNameMinLength = 2;
