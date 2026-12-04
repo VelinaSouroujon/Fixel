@@ -962,6 +962,122 @@ namespace Fixel.Data.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Fixel.Data.Models.SparePart", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<bool>("Discontinued")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<decimal>("PurchaseCost")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ReorderLevel")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("SellingPrice")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("StockCode")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("StockCode")
+                        .IsUnique();
+
+                    b.ToTable("SpareParts");
+                });
+
+            modelBuilder.Entity("Fixel.Data.Models.SparePartDeviceType", b =>
+                {
+                    b.Property<int>("DeviceTypeId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SparePartId")
+                        .HasColumnType("int");
+
+                    b.HasKey("DeviceTypeId", "SparePartId");
+
+                    b.HasIndex("SparePartId");
+
+                    b.ToTable("SparePartDeviceTypes");
+                });
+
+            modelBuilder.Entity("Fixel.Data.Models.Technician", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasMaxLength(254)
+                        .HasColumnType("nvarchar(254)");
+
+                    b.Property<string>("FirstName")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("LastName")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("PhoneNumber")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Email")
+                        .IsUnique();
+
+                    b.ToTable("Technicians");
+                });
+
+            modelBuilder.Entity("Fixel.Data.Models.TechnicianSpecialty", b =>
+                {
+                    b.Property<int>("DeviceTypeId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TechnicianId")
+                        .HasColumnType("int");
+
+                    b.HasKey("DeviceTypeId", "TechnicianId");
+
+                    b.HasIndex("TechnicianId");
+
+                    b.ToTable("TechnicianSpecialties");
+                });
+
             modelBuilder.Entity("Fixel.Data.Models.Device", b =>
                 {
                     b.HasOne("Fixel.Data.Models.Customer", "Customer")
@@ -1010,6 +1126,44 @@ namespace Fixel.Data.Migrations
                     b.Navigation("Device");
                 });
 
+            modelBuilder.Entity("Fixel.Data.Models.SparePartDeviceType", b =>
+                {
+                    b.HasOne("Fixel.Data.Models.DeviceType", "DeviceType")
+                        .WithMany("SpareParts")
+                        .HasForeignKey("DeviceTypeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Fixel.Data.Models.SparePart", "SparePart")
+                        .WithMany("DeviceTypes")
+                        .HasForeignKey("SparePartId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("DeviceType");
+
+                    b.Navigation("SparePart");
+                });
+
+            modelBuilder.Entity("Fixel.Data.Models.TechnicianSpecialty", b =>
+                {
+                    b.HasOne("Fixel.Data.Models.DeviceType", "Specialty")
+                        .WithMany("Technicians")
+                        .HasForeignKey("DeviceTypeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Fixel.Data.Models.Technician", "Technician")
+                        .WithMany("Specialties")
+                        .HasForeignKey("TechnicianId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Specialty");
+
+                    b.Navigation("Technician");
+                });
+
             modelBuilder.Entity("Fixel.Data.Models.Customer", b =>
                 {
                     b.Navigation("Devices");
@@ -1028,11 +1182,25 @@ namespace Fixel.Data.Migrations
             modelBuilder.Entity("Fixel.Data.Models.DeviceType", b =>
                 {
                     b.Navigation("DeviceModels");
+
+                    b.Navigation("SpareParts");
+
+                    b.Navigation("Technicians");
                 });
 
             modelBuilder.Entity("Fixel.Data.Models.Manufacturer", b =>
                 {
                     b.Navigation("DeviceModels");
+                });
+
+            modelBuilder.Entity("Fixel.Data.Models.SparePart", b =>
+                {
+                    b.Navigation("DeviceTypes");
+                });
+
+            modelBuilder.Entity("Fixel.Data.Models.Technician", b =>
+                {
+                    b.Navigation("Specialties");
                 });
 #pragma warning restore 612, 618
         }
