@@ -1007,6 +1007,198 @@ namespace Fixel.Data.Migrations
                         .IsUnique();
 
                     b.ToTable("SpareParts");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Description = "OEM-grade replacement OLED screen with digitizer and frame.",
+                            Discontinued = false,
+                            Name = "iPhone 15 OLED Display Assembly",
+                            PurchaseCost = 78.00m,
+                            Quantity = 6,
+                            ReorderLevel = 3,
+                            SellingPrice = 135.00m,
+                            StockCode = "PRT-SCR-IP15"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Description = "Replacement OLED display panel with pre-installed ear speaker mesh.",
+                            Discontinued = false,
+                            Name = "iPhone 14 OLED Display Assembly",
+                            PurchaseCost = 62.00m,
+                            Quantity = 2,
+                            ReorderLevel = 3,
+                            SellingPrice = 110.00m,
+                            StockCode = "PRT-SCR-IP14"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Description = "Zero-cycle lithium-ion battery with adhesive strips.",
+                            Discontinued = false,
+                            Name = "iPhone 15 Replacement Battery",
+                            PurchaseCost = 16.50m,
+                            Quantity = 12,
+                            ReorderLevel = 4,
+                            SellingPrice = 38.00m,
+                            StockCode = "PRT-BAT-IP15"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Description = "Service pack AMOLED display assembly with mid-frame.",
+                            Discontinued = false,
+                            Name = "Samsung Galaxy S23 AMOLED Screen",
+                            PurchaseCost = 85.00m,
+                            Quantity = 0,
+                            ReorderLevel = 2,
+                            SellingPrice = 145.00m,
+                            StockCode = "PRT-SCR-S23"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Description = "24-pin surface-mount USB-C receptacle for board-level replacement.",
+                            Discontinued = false,
+                            Name = "Universal USB-C Charging Port",
+                            PurchaseCost = 4.20m,
+                            Quantity = 25,
+                            ReorderLevel = 10,
+                            SellingPrice = 15.00m,
+                            StockCode = "PRT-PRT-USBC"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Description = "2280 form factor NVMe solid-state drive.",
+                            Discontinued = false,
+                            Name = "1TB M.2 NVMe PCIe 4.0 SSD",
+                            PurchaseCost = 54.00m,
+                            Quantity = 5,
+                            ReorderLevel = 3,
+                            SellingPrice = 95.00m,
+                            StockCode = "PRT-SSD-NVME1T"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Discontinued = false,
+                            Name = "512GB 2.5-inch SATA SSD",
+                            PurchaseCost = 26.00m,
+                            Quantity = 8,
+                            ReorderLevel = 3,
+                            SellingPrice = 52.00m,
+                            StockCode = "PRT-SSD-SATA512"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Description = "Single 16GB notebook memory module.",
+                            Discontinued = false,
+                            Name = "16GB DDR5 SO-DIMM 5600MHz",
+                            PurchaseCost = 38.00m,
+                            Quantity = 4,
+                            ReorderLevel = 2,
+                            SellingPrice = 68.00m,
+                            StockCode = "PRT-RAM-DDR516"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Discontinued = false,
+                            Name = "16GB DDR4 UDIMM 3200MHz",
+                            PurchaseCost = 28.00m,
+                            Quantity = 6,
+                            ReorderLevel = 2,
+                            SellingPrice = 55.00m,
+                            StockCode = "PRT-RAM-DDR416"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Description = "5V 4-pin replacement blower fan for 14-inch and 15-inch laptops.",
+                            Discontinued = false,
+                            Name = "Laptop CPU Cooling Fan Assembly",
+                            PurchaseCost = 14.00m,
+                            Quantity = 2,
+                            ReorderLevel = 3,
+                            SellingPrice = 32.00m,
+                            StockCode = "PRT-FAN-LAP01"
+                        },
+                        new
+                        {
+                            Id = 11,
+                            Description = "Non-conductive silicone-free compound for CPU and GPU re-pasting.",
+                            Discontinued = false,
+                            Name = "High-Conductivity Thermal Paste (4g)",
+                            PurchaseCost = 4.50m,
+                            Quantity = 14,
+                            ReorderLevel = 5,
+                            SellingPrice = 12.00m,
+                            StockCode = "PRT-THM-PASTE"
+                        },
+                        new
+                        {
+                            Id = 12,
+                            Description = "Reinforced PCB-mount HDMI 2.1 connector.",
+                            Discontinued = false,
+                            Name = "HDMI 2.1 Port Replacement",
+                            PurchaseCost = 5.50m,
+                            Quantity = 9,
+                            ReorderLevel = 4,
+                            SellingPrice = 18.00m,
+                            StockCode = "PRT-PRT-HDMI21"
+                        },
+                        new
+                        {
+                            Id = 13,
+                            Description = "Hall-effect replacement thumbstick module for left or right Joy-Con.",
+                            Discontinued = false,
+                            Name = "Nintendo Switch Joy-Con Analog Stick",
+                            PurchaseCost = 6.00m,
+                            Quantity = 11,
+                            ReorderLevel = 4,
+                            SellingPrice = 19.00m,
+                            StockCode = "PRT-JOY-SW"
+                        },
+                        new
+                        {
+                            Id = 14,
+                            Description = "Replacement internal lithium-polymer pack for 10-inch and 11-inch tablets.",
+                            Discontinued = false,
+                            Name = "Tablet Li-Po Battery (7500mAh)",
+                            PurchaseCost = 19.00m,
+                            Quantity = 3,
+                            ReorderLevel = 3,
+                            SellingPrice = 42.00m,
+                            StockCode = "PRT-BAT-TAB75"
+                        },
+                        new
+                        {
+                            Id = 15,
+                            Description = "Semi-modular standard ATX desktop power supply unit.",
+                            Discontinued = false,
+                            Name = "650W 80+ Bronze ATX Power Supply",
+                            PurchaseCost = 44.00m,
+                            Quantity = 3,
+                            ReorderLevel = 2,
+                            SellingPrice = 79.00m,
+                            StockCode = "PRT-PSU-650W"
+                        },
+                        new
+                        {
+                            Id = 16,
+                            Description = "Legacy internal fan and thermal pad set; no longer restocked.",
+                            Discontinued = true,
+                            Name = "PlayStation 4 Pro Cooling Fan Kit",
+                            PurchaseCost = 12.00m,
+                            Quantity = 1,
+                            ReorderLevel = 2,
+                            SellingPrice = 28.00m,
+                            StockCode = "PRT-KIT-PS4P"
+                        });
                 });
 
             modelBuilder.Entity("Fixel.Data.Models.SparePartDeviceType", b =>
@@ -1022,6 +1214,138 @@ namespace Fixel.Data.Migrations
                     b.HasIndex("SparePartId");
 
                     b.ToTable("SparePartDeviceTypes");
+
+                    b.HasData(
+                        new
+                        {
+                            DeviceTypeId = 3,
+                            SparePartId = 1
+                        },
+                        new
+                        {
+                            DeviceTypeId = 3,
+                            SparePartId = 2
+                        },
+                        new
+                        {
+                            DeviceTypeId = 3,
+                            SparePartId = 3
+                        },
+                        new
+                        {
+                            DeviceTypeId = 3,
+                            SparePartId = 4
+                        },
+                        new
+                        {
+                            DeviceTypeId = 3,
+                            SparePartId = 5
+                        },
+                        new
+                        {
+                            DeviceTypeId = 4,
+                            SparePartId = 5
+                        },
+                        new
+                        {
+                            DeviceTypeId = 1,
+                            SparePartId = 5
+                        },
+                        new
+                        {
+                            DeviceTypeId = 5,
+                            SparePartId = 5
+                        },
+                        new
+                        {
+                            DeviceTypeId = 1,
+                            SparePartId = 6
+                        },
+                        new
+                        {
+                            DeviceTypeId = 2,
+                            SparePartId = 6
+                        },
+                        new
+                        {
+                            DeviceTypeId = 5,
+                            SparePartId = 6
+                        },
+                        new
+                        {
+                            DeviceTypeId = 1,
+                            SparePartId = 7
+                        },
+                        new
+                        {
+                            DeviceTypeId = 2,
+                            SparePartId = 7
+                        },
+                        new
+                        {
+                            DeviceTypeId = 1,
+                            SparePartId = 8
+                        },
+                        new
+                        {
+                            DeviceTypeId = 2,
+                            SparePartId = 9
+                        },
+                        new
+                        {
+                            DeviceTypeId = 1,
+                            SparePartId = 10
+                        },
+                        new
+                        {
+                            DeviceTypeId = 1,
+                            SparePartId = 11
+                        },
+                        new
+                        {
+                            DeviceTypeId = 2,
+                            SparePartId = 11
+                        },
+                        new
+                        {
+                            DeviceTypeId = 5,
+                            SparePartId = 11
+                        },
+                        new
+                        {
+                            DeviceTypeId = 5,
+                            SparePartId = 12
+                        },
+                        new
+                        {
+                            DeviceTypeId = 2,
+                            SparePartId = 12
+                        },
+                        new
+                        {
+                            DeviceTypeId = 1,
+                            SparePartId = 12
+                        },
+                        new
+                        {
+                            DeviceTypeId = 5,
+                            SparePartId = 13
+                        },
+                        new
+                        {
+                            DeviceTypeId = 4,
+                            SparePartId = 14
+                        },
+                        new
+                        {
+                            DeviceTypeId = 2,
+                            SparePartId = 15
+                        },
+                        new
+                        {
+                            DeviceTypeId = 5,
+                            SparePartId = 16
+                        });
                 });
 
             modelBuilder.Entity("Fixel.Data.Models.Technician", b =>
@@ -1061,6 +1385,53 @@ namespace Fixel.Data.Migrations
                         .IsUnique();
 
                     b.ToTable("Technicians");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Email = "marco.conti@fixel.example.com",
+                            FirstName = "Marco",
+                            IsActive = true,
+                            LastName = "Conti",
+                            PhoneNumber = "+44 7700 900201"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Email = "hannah.lind@fixel.example.com",
+                            FirstName = "Hannah",
+                            IsActive = true,
+                            LastName = "Lind",
+                            PhoneNumber = "+44 7700 900202"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Email = "tariq.almansoor@fixel.example.com",
+                            FirstName = "Tariq",
+                            IsActive = true,
+                            LastName = "Al-Mansoor",
+                            PhoneNumber = "+44 7700 900203"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Email = "klara.novak@fixel.example.com",
+                            FirstName = "Klara",
+                            IsActive = true,
+                            LastName = "Novak",
+                            PhoneNumber = "+44 7700 900204"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Email = "owen.gallagher@fixel.example.com",
+                            FirstName = "Owen",
+                            IsActive = false,
+                            LastName = "Gallagher",
+                            PhoneNumber = "+44 7700 900205"
+                        });
                 });
 
             modelBuilder.Entity("Fixel.Data.Models.TechnicianSpecialty", b =>
@@ -1076,6 +1447,88 @@ namespace Fixel.Data.Migrations
                     b.HasIndex("TechnicianId");
 
                     b.ToTable("TechnicianSpecialties");
+
+                    b.HasData(
+                        new
+                        {
+                            DeviceTypeId = 1,
+                            TechnicianId = 1
+                        },
+                        new
+                        {
+                            DeviceTypeId = 2,
+                            TechnicianId = 1
+                        },
+                        new
+                        {
+                            DeviceTypeId = 3,
+                            TechnicianId = 2
+                        },
+                        new
+                        {
+                            DeviceTypeId = 4,
+                            TechnicianId = 2
+                        },
+                        new
+                        {
+                            DeviceTypeId = 5,
+                            TechnicianId = 3
+                        },
+                        new
+                        {
+                            DeviceTypeId = 3,
+                            TechnicianId = 3
+                        },
+                        new
+                        {
+                            DeviceTypeId = 4,
+                            TechnicianId = 3
+                        },
+                        new
+                        {
+                            DeviceTypeId = 1,
+                            TechnicianId = 4
+                        },
+                        new
+                        {
+                            DeviceTypeId = 2,
+                            TechnicianId = 4
+                        },
+                        new
+                        {
+                            DeviceTypeId = 3,
+                            TechnicianId = 4
+                        },
+                        new
+                        {
+                            DeviceTypeId = 4,
+                            TechnicianId = 4
+                        },
+                        new
+                        {
+                            DeviceTypeId = 5,
+                            TechnicianId = 4
+                        },
+                        new
+                        {
+                            DeviceTypeId = 6,
+                            TechnicianId = 4
+                        },
+                        new
+                        {
+                            DeviceTypeId = 1,
+                            TechnicianId = 5
+                        },
+                        new
+                        {
+                            DeviceTypeId = 2,
+                            TechnicianId = 5
+                        },
+                        new
+                        {
+                            DeviceTypeId = 6,
+                            TechnicianId = 5
+                        });
                 });
 
             modelBuilder.Entity("Fixel.Data.Models.Device", b =>
