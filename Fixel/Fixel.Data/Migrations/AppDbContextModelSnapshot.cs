@@ -22,6 +22,33 @@ namespace Fixel.Data.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("Fixel.Data.Models.Approval", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ApprovalMethod")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ApprovedBy")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<int>("StatusHistoryId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("StatusHistoryId")
+                        .IsUnique();
+
+                    b.ToTable("Approvals");
+                });
+
             modelBuilder.Entity("Fixel.Data.Models.Customer", b =>
                 {
                     b.Property<int>("Id")
@@ -267,6 +294,33 @@ namespace Fixel.Data.Migrations
                             ModelId = 12,
                             SerialNumber = "SN-2026-0012"
                         });
+                });
+
+            modelBuilder.Entity("Fixel.Data.Models.DeviceCollection", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("CollectedBy")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<DateTime>("DateTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("RepairTicketId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RepairTicketId")
+                        .IsUnique();
+
+                    b.ToTable("DeviceCollections");
                 });
 
             modelBuilder.Entity("Fixel.Data.Models.DeviceModel", b =>
@@ -647,6 +701,82 @@ namespace Fixel.Data.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Fixel.Data.Models.DiagnosticFee", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("Fee")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("FeeType")
+                        .HasColumnType("int");
+
+                    b.Property<int>("RepairTicketId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RepairTicketId")
+                        .IsUnique();
+
+                    b.ToTable("DiagnosticFees");
+                });
+
+            modelBuilder.Entity("Fixel.Data.Models.FixedPricing", b =>
+                {
+                    b.Property<int>("Id")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("Price")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("PricingType")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Id", "PricingType")
+                        .IsUnique();
+
+                    b.ToTable("FixedPricing", t =>
+                        {
+                            t.HasCheckConstraint("CK_FixedPricing_PricingType", "PricingType = 1");
+                        });
+                });
+
+            modelBuilder.Entity("Fixel.Data.Models.HourlyPricing", b =>
+                {
+                    b.Property<int>("Id")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("Hours")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("PricingType")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("Rate")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Id", "PricingType")
+                        .IsUnique();
+
+                    b.ToTable("HourlyPricing", t =>
+                        {
+                            t.HasCheckConstraint("CK_HourlyPricing_PricingType", "PricingType = 0");
+                        });
+                });
+
             modelBuilder.Entity("Fixel.Data.Models.Manufacturer", b =>
                 {
                     b.Property<int>("Id")
@@ -750,6 +880,56 @@ namespace Fixel.Data.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Fixel.Data.Models.Payment", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("Amount")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<DateTime>("DateTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("PaymentMethod")
+                        .HasColumnType("int");
+
+                    b.Property<int>("RepairTicketId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RepairTicketId");
+
+                    b.ToTable("Payments");
+                });
+
+            modelBuilder.Entity("Fixel.Data.Models.Pricing", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("PricingType")
+                        .HasColumnType("int");
+
+                    b.Property<int>("RepairTicketId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RepairTicketId")
+                        .IsUnique();
+
+                    b.ToTable("Pricing");
+                });
+
             modelBuilder.Entity("Fixel.Data.Models.RepairTicket", b =>
                 {
                     b.Property<int>("Id")
@@ -757,6 +937,9 @@ namespace Fixel.Data.Migrations
                         .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int?>("AssignedTechnicianId")
+                        .HasColumnType("int");
 
                     b.Property<string>("ConditionDescription")
                         .IsRequired()
@@ -788,6 +971,8 @@ namespace Fixel.Data.Migrations
                         .HasColumnType("int");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("AssignedTechnicianId");
 
                     b.HasIndex("DeviceId");
 
@@ -960,6 +1145,34 @@ namespace Fixel.Data.Migrations
                             ReportedProblem = "Speaker sounds muffled and callers cannot be heard clearly.",
                             Status = 1
                         });
+                });
+
+            modelBuilder.Entity("Fixel.Data.Models.RepairTicketSparePart", b =>
+                {
+                    b.Property<int>("RepairTicketId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SparePartId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Disposition")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsTakenFromStock")
+                        .HasColumnType("bit");
+
+                    b.Property<decimal>("Price")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("int");
+
+                    b.HasKey("RepairTicketId", "SparePartId");
+
+                    b.HasIndex("SparePartId");
+
+                    b.ToTable("RepairTicketSpareParts");
                 });
 
             modelBuilder.Entity("Fixel.Data.Models.SparePart", b =>
@@ -1348,6 +1561,44 @@ namespace Fixel.Data.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Fixel.Data.Models.StatusHistory", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("DateTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("EntryType")
+                        .HasColumnType("int");
+
+                    b.Property<int>("NewStatus")
+                        .HasColumnType("int");
+
+                    b.Property<int>("PreviousStatus")
+                        .HasColumnType("int");
+
+                    b.Property<decimal?>("QuotedAmount")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("Reason")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<int>("RepairTicketId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RepairTicketId");
+
+                    b.ToTable("StatusHistories");
+                });
+
             modelBuilder.Entity("Fixel.Data.Models.Technician", b =>
                 {
                     b.Property<int>("Id")
@@ -1531,6 +1782,70 @@ namespace Fixel.Data.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Fixel.Data.Models.Test", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("DateTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<int>("RepairTicketId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("Success")
+                        .HasColumnType("bit");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RepairTicketId");
+
+                    b.ToTable("Tests");
+                });
+
+            modelBuilder.Entity("Fixel.Data.Models.Warranty", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateOnly>("EndDate")
+                        .HasColumnType("date");
+
+                    b.Property<int>("NumberOfDays")
+                        .HasColumnType("int");
+
+                    b.Property<int>("RepairTicketId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RepairTicketId")
+                        .IsUnique();
+
+                    b.ToTable("Warranties");
+                });
+
+            modelBuilder.Entity("Fixel.Data.Models.Approval", b =>
+                {
+                    b.HasOne("Fixel.Data.Models.StatusHistory", "StatusHistory")
+                        .WithOne("Approval")
+                        .HasForeignKey("Fixel.Data.Models.Approval", "StatusHistoryId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("StatusHistory");
+                });
+
             modelBuilder.Entity("Fixel.Data.Models.Device", b =>
                 {
                     b.HasOne("Fixel.Data.Models.Customer", "Customer")
@@ -1547,6 +1862,17 @@ namespace Fixel.Data.Migrations
                     b.Navigation("Customer");
 
                     b.Navigation("Model");
+                });
+
+            modelBuilder.Entity("Fixel.Data.Models.DeviceCollection", b =>
+                {
+                    b.HasOne("Fixel.Data.Models.RepairTicket", "RepairTicket")
+                        .WithOne("DeviceCollection")
+                        .HasForeignKey("Fixel.Data.Models.DeviceCollection", "RepairTicketId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("RepairTicket");
                 });
 
             modelBuilder.Entity("Fixel.Data.Models.DeviceModel", b =>
@@ -1568,15 +1894,98 @@ namespace Fixel.Data.Migrations
                     b.Navigation("Manufacturer");
                 });
 
+            modelBuilder.Entity("Fixel.Data.Models.DiagnosticFee", b =>
+                {
+                    b.HasOne("Fixel.Data.Models.RepairTicket", "RepairTicket")
+                        .WithOne("DiagnosticFee")
+                        .HasForeignKey("Fixel.Data.Models.DiagnosticFee", "RepairTicketId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("RepairTicket");
+                });
+
+            modelBuilder.Entity("Fixel.Data.Models.FixedPricing", b =>
+                {
+                    b.HasOne("Fixel.Data.Models.Pricing", "Pricing")
+                        .WithOne("FixedPricing")
+                        .HasForeignKey("Fixel.Data.Models.FixedPricing", "Id", "PricingType")
+                        .HasPrincipalKey("Fixel.Data.Models.Pricing", "Id", "PricingType")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Pricing");
+                });
+
+            modelBuilder.Entity("Fixel.Data.Models.HourlyPricing", b =>
+                {
+                    b.HasOne("Fixel.Data.Models.Pricing", "Pricing")
+                        .WithOne("HourlyPricing")
+                        .HasForeignKey("Fixel.Data.Models.HourlyPricing", "Id", "PricingType")
+                        .HasPrincipalKey("Fixel.Data.Models.Pricing", "Id", "PricingType")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Pricing");
+                });
+
+            modelBuilder.Entity("Fixel.Data.Models.Payment", b =>
+                {
+                    b.HasOne("Fixel.Data.Models.RepairTicket", "RepairTicket")
+                        .WithMany("Payments")
+                        .HasForeignKey("RepairTicketId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("RepairTicket");
+                });
+
+            modelBuilder.Entity("Fixel.Data.Models.Pricing", b =>
+                {
+                    b.HasOne("Fixel.Data.Models.RepairTicket", "RepairTicket")
+                        .WithOne("Pricing")
+                        .HasForeignKey("Fixel.Data.Models.Pricing", "RepairTicketId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("RepairTicket");
+                });
+
             modelBuilder.Entity("Fixel.Data.Models.RepairTicket", b =>
                 {
+                    b.HasOne("Fixel.Data.Models.Technician", "AssignedTechnician")
+                        .WithMany("RepairTickets")
+                        .HasForeignKey("AssignedTechnicianId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("Fixel.Data.Models.Device", "Device")
                         .WithMany("RepairTickets")
                         .HasForeignKey("DeviceId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.Navigation("AssignedTechnician");
+
                     b.Navigation("Device");
+                });
+
+            modelBuilder.Entity("Fixel.Data.Models.RepairTicketSparePart", b =>
+                {
+                    b.HasOne("Fixel.Data.Models.RepairTicket", "RepairTicket")
+                        .WithMany("RepairTicketSpareParts")
+                        .HasForeignKey("RepairTicketId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Fixel.Data.Models.SparePart", "SparePart")
+                        .WithMany("RepairTicketSpareParts")
+                        .HasForeignKey("SparePartId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("RepairTicket");
+
+                    b.Navigation("SparePart");
                 });
 
             modelBuilder.Entity("Fixel.Data.Models.SparePartDeviceType", b =>
@@ -1584,7 +1993,7 @@ namespace Fixel.Data.Migrations
                     b.HasOne("Fixel.Data.Models.DeviceType", "DeviceType")
                         .WithMany("SpareParts")
                         .HasForeignKey("DeviceTypeId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("Fixel.Data.Models.SparePart", "SparePart")
@@ -1596,6 +2005,17 @@ namespace Fixel.Data.Migrations
                     b.Navigation("DeviceType");
 
                     b.Navigation("SparePart");
+                });
+
+            modelBuilder.Entity("Fixel.Data.Models.StatusHistory", b =>
+                {
+                    b.HasOne("Fixel.Data.Models.RepairTicket", "RepairTicket")
+                        .WithMany("StatusHistories")
+                        .HasForeignKey("RepairTicketId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("RepairTicket");
                 });
 
             modelBuilder.Entity("Fixel.Data.Models.TechnicianSpecialty", b =>
@@ -1615,6 +2035,28 @@ namespace Fixel.Data.Migrations
                     b.Navigation("Specialty");
 
                     b.Navigation("Technician");
+                });
+
+            modelBuilder.Entity("Fixel.Data.Models.Test", b =>
+                {
+                    b.HasOne("Fixel.Data.Models.RepairTicket", "RepairTicket")
+                        .WithMany("Tests")
+                        .HasForeignKey("RepairTicketId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("RepairTicket");
+                });
+
+            modelBuilder.Entity("Fixel.Data.Models.Warranty", b =>
+                {
+                    b.HasOne("Fixel.Data.Models.RepairTicket", "RepairTicket")
+                        .WithOne("Warranty")
+                        .HasForeignKey("Fixel.Data.Models.Warranty", "RepairTicketId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("RepairTicket");
                 });
 
             modelBuilder.Entity("Fixel.Data.Models.Customer", b =>
@@ -1646,13 +2088,48 @@ namespace Fixel.Data.Migrations
                     b.Navigation("DeviceModels");
                 });
 
+            modelBuilder.Entity("Fixel.Data.Models.Pricing", b =>
+                {
+                    b.Navigation("FixedPricing");
+
+                    b.Navigation("HourlyPricing");
+                });
+
+            modelBuilder.Entity("Fixel.Data.Models.RepairTicket", b =>
+                {
+                    b.Navigation("DeviceCollection");
+
+                    b.Navigation("DiagnosticFee");
+
+                    b.Navigation("Payments");
+
+                    b.Navigation("Pricing");
+
+                    b.Navigation("RepairTicketSpareParts");
+
+                    b.Navigation("StatusHistories");
+
+                    b.Navigation("Tests");
+
+                    b.Navigation("Warranty");
+                });
+
             modelBuilder.Entity("Fixel.Data.Models.SparePart", b =>
                 {
                     b.Navigation("DeviceTypes");
+
+                    b.Navigation("RepairTicketSpareParts");
+                });
+
+            modelBuilder.Entity("Fixel.Data.Models.StatusHistory", b =>
+                {
+                    b.Navigation("Approval");
                 });
 
             modelBuilder.Entity("Fixel.Data.Models.Technician", b =>
                 {
+                    b.Navigation("RepairTickets");
+
                     b.Navigation("Specialties");
                 });
 #pragma warning restore 612, 618
