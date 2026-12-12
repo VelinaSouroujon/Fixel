@@ -701,7 +701,7 @@ namespace Fixel.Data.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Fixel.Data.Models.DiagnosticFee", b =>
+            modelBuilder.Entity("Fixel.Data.Models.Diagnosis", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -716,6 +716,10 @@ namespace Fixel.Data.Migrations
                     b.Property<int>("FeeType")
                         .HasColumnType("int");
 
+                    b.Property<string>("Findings")
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
                     b.Property<int>("RepairTicketId")
                         .HasColumnType("int");
 
@@ -724,7 +728,7 @@ namespace Fixel.Data.Migrations
                     b.HasIndex("RepairTicketId")
                         .IsUnique();
 
-                    b.ToTable("DiagnosticFees");
+                    b.ToTable("Diagnoses");
                 });
 
             modelBuilder.Entity("Fixel.Data.Models.FixedPricing", b =>
@@ -1894,11 +1898,11 @@ namespace Fixel.Data.Migrations
                     b.Navigation("Manufacturer");
                 });
 
-            modelBuilder.Entity("Fixel.Data.Models.DiagnosticFee", b =>
+            modelBuilder.Entity("Fixel.Data.Models.Diagnosis", b =>
                 {
                     b.HasOne("Fixel.Data.Models.RepairTicket", "RepairTicket")
-                        .WithOne("DiagnosticFee")
-                        .HasForeignKey("Fixel.Data.Models.DiagnosticFee", "RepairTicketId")
+                        .WithOne("Diagnosis")
+                        .HasForeignKey("Fixel.Data.Models.Diagnosis", "RepairTicketId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
@@ -2099,7 +2103,7 @@ namespace Fixel.Data.Migrations
                 {
                     b.Navigation("DeviceCollection");
 
-                    b.Navigation("DiagnosticFee");
+                    b.Navigation("Diagnosis");
 
                     b.Navigation("Payments");
 
