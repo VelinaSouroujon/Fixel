@@ -32,11 +32,35 @@ namespace Fixel.Data.Models
         [Required]
         public RepairStatus Status { get; set; }
 
+        [Required]
         public int DeviceId { get; set; }
 
         [ForeignKey(nameof(DeviceId))]
         [DeleteBehavior(DeleteBehavior.Restrict)]
         public Device Device { get; set; } = null!;
+
+        public int? AssignedTechnicianId { get; set; }
+
+        [ForeignKey(nameof(AssignedTechnicianId))]
+        [DeleteBehavior(DeleteBehavior.Restrict)]
+        public Technician? AssignedTechnician { get; set; }
+
+        public Pricing? Pricing { get; set; }
+
+        public DiagnosticFee? DiagnosticFee { get; set; }
+
+        public ICollection<Test> Tests { get; set; } = new List<Test>();
+
+        public ICollection<Payment> Payments { get; set; } = new List<Payment>();
+
+        public ICollection<RepairTicketSparePart> RepairTicketSpareParts { get; set; } =
+            new List<RepairTicketSparePart>();
+
+        public ICollection<StatusHistory> StatusHistories { get; set; } = new List<StatusHistory>();
+
+        public Warranty? Warranty { get; set; }
+
+        public DeviceCollection? DeviceCollection { get; set; }
     }
 
     public enum RepairPriority

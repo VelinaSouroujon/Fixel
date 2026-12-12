@@ -31,6 +31,28 @@ namespace Fixel.Data
 
         public DbSet<SparePartDeviceType> SparePartDeviceTypes { get; set; }
 
+        public DbSet<Approval> Approvals { get; set; }
+
+        public DbSet<DeviceCollection> DeviceCollections { get; set; }
+
+        public DbSet<DiagnosticFee> DiagnosticFees { get; set; }
+
+        public DbSet<Pricing> Pricing { get; set; }
+
+        public DbSet<HourlyPricing> HourlyPricing { get; set; }
+
+        public DbSet<FixedPricing> FixedPricing { get; set; }
+
+        public DbSet<Payment> Payments { get; set; }
+
+        public DbSet<Test> Tests { get; set; }
+
+        public DbSet<Warranty> Warranties { get; set; }
+
+        public DbSet<RepairTicketSparePart> RepairTicketSpareParts { get; set; }
+
+        public DbSet<StatusHistory> StatusHistories { get; set; }
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);

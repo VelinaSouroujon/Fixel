@@ -29,6 +29,8 @@ namespace Fixel.Data.Models
         [Required]
         public bool IsActive { get; set; }
 
+        public ICollection<RepairTicket> RepairTickets { get; set; } = new List<RepairTicket>();
+
         public ICollection<TechnicianSpecialty> Specialties { get; set; } = new List<TechnicianSpecialty>();
     }
 }

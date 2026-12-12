@@ -14,6 +14,7 @@ namespace Fixel.Data.Models
         public int DeviceTypeId { get; set; }
 
         [ForeignKey(nameof(DeviceTypeId))]
+        [DeleteBehavior(DeleteBehavior.Restrict)]
         public DeviceType DeviceType { get; set; } = null!;
     }
 }

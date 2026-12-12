@@ -41,5 +41,8 @@ namespace Fixel.Data.Models
         public bool Discontinued { get; set; }
 
         public ICollection<SparePartDeviceType> DeviceTypes { get; set; } = new List<SparePartDeviceType>();
+
+        public ICollection<RepairTicketSparePart> RepairTicketSpareParts { get; set; } =
+            new List<RepairTicketSparePart>();
     }
 }
