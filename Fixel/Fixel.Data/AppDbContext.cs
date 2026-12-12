@@ -35,7 +35,7 @@ namespace Fixel.Data
 
         public DbSet<DeviceCollection> DeviceCollections { get; set; }
 
-        public DbSet<DiagnosticFee> DiagnosticFees { get; set; }
+        public DbSet<Diagnosis> Diagnoses { get; set; }
 
         public DbSet<Pricing> Pricing { get; set; }
 

@@ -47,7 +47,7 @@ namespace Fixel.Data.Models
 
         public Pricing? Pricing { get; set; }
 
-        public DiagnosticFee? DiagnosticFee { get; set; }
+        public Diagnosis? Diagnosis { get; set; }
 
         public ICollection<Test> Tests { get; set; } = new List<Test>();
 

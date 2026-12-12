@@ -2,13 +2,18 @@
 using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 using static Fixel.Data.Common.Constants;
+using static Fixel.Common.Constants.Validation.DiagnosisConstants;
 
 namespace Fixel.Data.Models
 {
     [Index(nameof(RepairTicketId), IsUnique = true)]
-    public class DiagnosticFee
+    public class Diagnosis
     {
+        [Key]
         public int Id { get; set; }
+
+        [MaxLength(FindingsMaxLength)]
+        public string? Findings { get; set; }
 
         [Required]
         [Precision(DefaultPrecision, DefaultScale)]
